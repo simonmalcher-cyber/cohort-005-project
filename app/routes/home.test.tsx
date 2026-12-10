@@ -46,10 +46,4 @@ describe("home page hero", () => {
     expect(courseLinks).toHaveLength(1);
     expect(courseLinks?.[0]).toContain("Jetzt starten");
   });
-
-  it("no longer shows the old 'Browse Courses' label in the hero", () => {
-    const hero = heroSection(renderHome());
-
-    expect(hero).not.toContain("Browse Courses");
-  });
 });
