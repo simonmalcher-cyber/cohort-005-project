@@ -23,9 +23,10 @@ import { DevUI } from "~/components/dev-ui";
 import { getCurrentUserId, getDevCountry } from "~/lib/session";
 import { getCountryTierInfo, COUNTRIES } from "~/lib/ppp";
 import { pickFeaturedCourses } from "~/modules/featured-courses";
+import { courseLessonCounts } from "~/modules/course-lesson-counts/index.server";
 import { eq, like, and, or, sql } from "drizzle-orm";
 import { db } from "~/db";
-import { courses, categories, users, modules, lessons } from "~/db/schema";
+import { courses, categories, users } from "~/db/schema";
 
 function getAllUsers() {
   return db.select().from(users).all();
@@ -100,24 +101,6 @@ function buildCourseQuery(
   return sorted.limit(limit).offset(offset).all();
 }
 
-function getLessonCountForCourse(courseId: number) {
-  const courseModules = db
-    .select({ id: modules.id })
-    .from(modules)
-    .where(eq(modules.courseId, courseId))
-    .all();
-
-  if (courseModules.length === 0) return 0;
-
-  const count = db
-    .select({ count: sql<number>`count(*)` })
-    .from(lessons)
-    .where(or(...courseModules.map((m) => eq(lessons.moduleId, m.id))))
-    .get();
-
-  return count?.count ?? 0;
-}
-
 export function meta() {
   return [
     { title: "Cadence — Learn at your own pace" },
@@ -138,9 +121,13 @@ export async function loader({ request }: Route.LoaderArgs) {
     50,
     0
   );
-  const featured = pickFeaturedCourses(courses).map((course) => ({
+  const picked = pickFeaturedCourses(courses);
+  const lessonCounts = courseLessonCounts.forCourses(
+    picked.map((course) => course.id)
+  );
+  const featured = picked.map((course) => ({
     ...course,
-    lessonCount: getLessonCountForCourse(course.id),
+    lessonCount: lessonCounts.get(course.id) ?? 0,
   }));
   const categories = getAllCategories();
   const users = getAllUsers();
