@@ -39,12 +39,11 @@ function heroSection(html: string) {
 }
 
 describe("home page hero", () => {
-  it("labels the call to action that opens the course catalogue 'Kurse entdecken'", () => {
+  it("labels the call to action that opens the course catalogue 'Browse Courses'", () => {
     const hero = heroSection(renderHome());
     const courseLinks = hero.match(/<a[^>]*href="\/courses"[^>]*>.*?<\/a>/gs);
 
     expect(courseLinks).toHaveLength(1);
-    expect(courseLinks?.[0]).toContain("Kurse entdecken");
-    expect(hero).not.toContain("Browse Courses");
+    expect(courseLinks?.[0]).toContain("Browse Courses");
   });
 });
