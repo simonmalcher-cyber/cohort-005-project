@@ -2,20 +2,22 @@ import { describe, it, expect, vi } from "vitest";
 import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import type { ComponentProps } from "react";
+import type { Route } from "./+types/home";
+import { getCountryTierInfo } from "~/lib/ppp";
 
 vi.mock("~/db", () => ({ db: {} }));
 
 const { default: Home } = await import("./home");
 
 function renderHome() {
-  const loaderData = {
+  const loaderData: Route.ComponentProps["loaderData"] = {
     featuredCourses: [],
     totalCourses: 0,
     totalCategories: 0,
     users: [],
     currentUser: null,
     devCountry: null,
-    countryTierInfo: null,
+    countryTierInfo: getCountryTierInfo(null),
     countries: [],
   };
   const Stub = createRoutesStub([
