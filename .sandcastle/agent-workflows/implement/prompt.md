@@ -15,6 +15,10 @@ Read CODING_STANDARDS.md.
   rejects a commit, fix the work and commit again. The hook stays as it is:
   no `--no-verify`, no edits to `.husky/`, `scripts/pre-commit.sh` or
   `core.hooksPath`.
+- When a check demands work the ticket did not ask for (a refactor, a split
+  of an existing file), the ticket is blocked, not bigger: stop without
+  committing, and end with what the check asked for. The run then marks the
+  ticket blocked for a person.
 - Finish with at least one commit and a clean working tree. The workflow
   pushes and opens the pull request.
 - Leave `.github/` untouched.
