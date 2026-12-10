@@ -19,10 +19,10 @@ import {
   Sun,
 } from "lucide-react";
 import { CourseImage } from "~/components/course-image";
-import { pickFeaturedCourses } from "~/modules/featured-courses";
 import { DevUI } from "~/components/dev-ui";
 import { getCurrentUserId, getDevCountry } from "~/lib/session";
 import { getCountryTierInfo, COUNTRIES } from "~/lib/ppp";
+import { pickFeaturedCourses } from "~/modules/featured-courses";
 import { eq, like, and, or, sql } from "drizzle-orm";
 import { db } from "~/db";
 import { courses, categories, users, modules, lessons } from "~/db/schema";
