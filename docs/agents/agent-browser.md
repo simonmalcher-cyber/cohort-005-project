@@ -7,10 +7,33 @@ built for exactly this — one command per action, an answer on stdout.
 
 ## Once, per machine
 
+The factory workflows install it before the agent starts; check with
+`which agent-browser`. Anywhere else:
+
 ```bash
 npm install -g agent-browser
 agent-browser install
 ```
+
+## Signing in as a seeded person
+
+Pages behind sign-in need a user in the session. The seed is fixed, so these
+hold on every fresh database:
+
+| id  | who         | role       | enrolled in                                                    |
+| --- | ----------- | ---------- | -------------------------------------------------------------- |
+| 1   | Alex Rivera | admin      |                                                                |
+| 2   | Sarah Chen  | instructor |                                                                |
+| 5   | Emma Wilson | student    | `introduction-to-typescript`, `building-rest-apis-with-nodejs` |
+
+```bash
+agent-browser open http://localhost:5173/
+agent-browser eval 'fetch("/api/switch-user",{method:"POST",body:new URLSearchParams({userId:"5"}),redirect:"manual"}).then(r=>r.status)'
+agent-browser open http://localhost:5173/courses/introduction-to-typescript/lessons/1
+```
+
+Lessons 1–3 of `introduction-to-typescript` are its first three; lesson 3 has
+a quiz.
 
 ## Asking your own question
 

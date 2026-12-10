@@ -42,9 +42,21 @@ Test setup calls the module's own functions. When the function you need does
 not exist, add it to the module rather than inserting rows directly, so a
 change to how the module stores its data leaves its tests alone.
 
-## Keep files under 5000 tokens
+## Keep a change to its ticket
 
-Keep every file under 5000 tokens.
+A change does what its ticket asks, and nothing else. A refactor, a cleanup
+or a fix the ticket did not ask for is a finding, however good it is: it
+makes the change hard to review and hides the part that was asked for. When a
+check demands work outside the ticket, stop and say so; that work is its own
+ticket. A ticket asking for a nicer notes card once arrived as a 1,400-line
+refactor of the lesson route.
+
+## Moved code is old code
+
+Code moved to another file without a change in behaviour keeps its age. Its
+existing problems are not findings of the change that moved it: report them
+together as one line ("moved code keeps N existing problems: …"), not one
+finding each. A line the change edits while moving it is new code.
 
 ## Wrap related writes in a transaction
 

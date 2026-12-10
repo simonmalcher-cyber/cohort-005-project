@@ -104,6 +104,14 @@ module.exports = {
         path: ["^app/db/index\\.ts$", "^node_modules/better-sqlite3/"],
       },
     },
+    {
+      name: "module-lib-takes-db-as-argument",
+      comment:
+        "A module's lib/ takes its database as an argument; only an entry point imports the global connection and passes it in (see createCoursePermissions(db) in app/modules/permissions). That keeps lib/ testable through the entry points with a test database.",
+      severity: "error",
+      from: { path: `^${R}/[^/]+/lib/` },
+      to: { path: "^app/db/index\\.ts$" },
+    },
   ],
   options: {
     doNotFollow: { path: "node_modules" },

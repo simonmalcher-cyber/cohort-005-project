@@ -90,6 +90,30 @@
   },
   "overrides": [
     {
+      // Components don't depend on routes. A route renders components, so a
+      // component that imports a route (or a route's generated +types) turns
+      // the dependency around. Pass the component the props it needs.
+      "files": ["app/components/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "~/routes/**",
+                  "**/routes/**",
+                  "./+types/**",
+                  "../+types/**"
+                ],
+                "message": "Components don't depend on routes. Take the data as props with a type the component owns."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": [
         "app/routes/**",
         "app/root.tsx",
