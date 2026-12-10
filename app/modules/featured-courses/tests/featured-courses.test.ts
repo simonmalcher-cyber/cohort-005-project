@@ -28,10 +28,8 @@ describe("pickFeaturedCourses", () => {
     pickFeaturedCourses(newestFirst);
     expect(newestFirst).toEqual(["a", "b", "c"]);
   });
-});
 
-describe("pickFeaturedCourses with fewer than three courses", () => {
-  it("returns a list of its own, not the one it was given", () => {
+  it("returns a list of its own when there are fewer than three courses", () => {
     const newestFirst = ["a", "b"];
     const featured = pickFeaturedCourses(newestFirst);
     featured.push("z");

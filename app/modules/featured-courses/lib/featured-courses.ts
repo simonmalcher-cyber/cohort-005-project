@@ -1,4 +1,4 @@
-export const FEATURED_COURSE_COUNT = 3;
+const FEATURED_COURSE_COUNT = 3;
 
 export function arrangeFeatured<T>(newestFirst: readonly T[]): T[] {
   const featured = newestFirst.slice(0, FEATURED_COURSE_COUNT);
