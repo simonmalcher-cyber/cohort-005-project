@@ -93,7 +93,7 @@ describe("landing.get", () => {
 
   it("counts every published course, not only the featured ones", () => {
     for (let month = 1; month <= 5; month++) {
-      addCourse(`Course ${month}`, `2026-0${month}-01T00:00:00.000Z`);
+      addCourse(`Course ${month}`, `2099-0${month}-01T00:00:00.000Z`);
     }
 
     const page = createLanding(db).get();
