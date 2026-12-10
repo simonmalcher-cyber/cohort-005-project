@@ -237,7 +237,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <div className="mt-10 flex items-center gap-4">
               <Button asChild size="lg">
                 <Link to="/courses">
-                  Kurse entdecken
+                  Browse Courses
                   <ArrowRight className="ml-2 size-4" />
                 </Link>
               </Button>
