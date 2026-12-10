@@ -77,15 +77,15 @@ function countLessonsByCourse(db: Db, courseIds: number[]) {
 }
 
 function countPublishedCourses(db: Db) {
-  const row = db
+  const [{ total }] = db
     .select({ total: count() })
     .from(courses)
     .where(eq(courses.status, CourseStatus.Published))
-    .get();
-  return row?.total ?? 0;
+    .all();
+  return total;
 }
 
 function countCategories(db: Db) {
-  const row = db.select({ total: count() }).from(categories).get();
-  return row?.total ?? 0;
+  const [{ total }] = db.select({ total: count() }).from(categories).all();
+  return total;
 }
