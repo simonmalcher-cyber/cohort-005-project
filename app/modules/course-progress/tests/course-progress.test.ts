@@ -77,6 +77,15 @@ describe("summariseCourseProgress", () => {
     });
   });
 
+  it("rounds an exact half up, even where dividing first lands below it", () => {
+    expect(summariseCourseProgress(lessons(40, 1, 23)).completionPercent).toBe(
+      58
+    );
+    expect(summariseCourseProgress(lessons(200, 1, 29)).completionPercent).toBe(
+      15
+    );
+  });
+
   it("R1: a course with no lessons is 0 everywhere", () => {
     expect(summariseCourseProgress([])).toEqual({
       completionPercent: 0,

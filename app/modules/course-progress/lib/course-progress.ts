@@ -24,7 +24,7 @@ function completionPercent(lessons: readonly LessonForProgress[]): number {
   const completed = lessons.filter((lesson) => lesson.completed).length;
   if (completed === 0) return 0;
   if (completed === total) return 100;
-  const rounded = Math.round((completed / total) * 100);
+  const rounded = Math.round((completed * 100) / total);
   return Math.min(99, Math.max(1, rounded));
 }
 
