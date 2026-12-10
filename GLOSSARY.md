@@ -39,6 +39,10 @@ A Student who has lost their Enrollment on a course but still has progress on it
 Seconds of video a Student has actually played in a course: the furthest point reached in each lesson, added up. Not lessons opened.
 _Avoid_: Viewed, Progress
 
+**Completion**:
+The share of a course's lessons a Student has completed, as a whole percent. It counts lessons, not minutes or Watched time. It is 100 only when every lesson is completed and 0 only when none is (ADR 0015).
+_Avoid_: Progress (on its own), Watched
+
 ### Discussions
 
 **Discussion Question**:
